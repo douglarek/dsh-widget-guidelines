@@ -1,6 +1,6 @@
 {
   "name": "dsh-widget-guidelines",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "WorkBuddy-style widget_guidelines with reply-inline SVG and sandboxed HTML widgets for DeepSeek Harness: on-demand design guidance, theme-aware cards, and code/image actions.",
   "type": "module",

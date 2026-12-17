@@ -168,6 +168,9 @@ window.__ModuleLoader__.load({
   border-radius: 12px;
   background: var(--background);
 }
+.dsh-wg-card[data-format="svg"] {
+  max-width: 704px;
+}
 .dsh-wg-head {
   display: flex;
   align-items: center;
@@ -512,7 +515,7 @@ window.__ModuleLoader__.load({
     function widgetCss(scope) {
       const lines = [
         `.${scope} { font-family: var(--font-sans); }`,
-        `.${scope} .dsh-wg-canvas > svg { display: block; width: 100%; height: auto; min-width: 560px; }`,
+        `.${scope} .dsh-wg-canvas > svg { display: block; width: 100%; height: auto; min-width: 560px; max-width: 680px; margin: 0 auto; }`,
         `.${scope} .t { font-size: 14px; fill: var(--node-text); }`,
         `.${scope} .ts { font-size: 12px; fill: var(--node-text-sub); }`,
         `.${scope} .th { font-size: 14px; font-weight: 500; fill: var(--node-text); }`,

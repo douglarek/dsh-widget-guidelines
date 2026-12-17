@@ -25,7 +25,7 @@ Load the `html` module before writing an HTML widget. In a `widget` fence write 
 ## Static SVG canvas and spacing
 
 - Fixed viewBox width: `680`. Safe drawing area: `x=40` to `x=640`, `y=40` to `y=H-40`.
-- Root: `<svg viewBox="0 0 680 H" width="100%" role="img" font-family="var(--font-sans)">`.
+- Root: `<svg viewBox="0 0 680 H" width="100%" role="img" font-family="var(--font-sans)">`. The host caps the rendered width at `680px` and centres it, so `width="100%"` is safe on very wide conversation columns.
 - Use `28–60px` between blocks, `12–16px` between a label and its shape, `20px` padding inside containers, and `0.5px` strokes for borders and axes (`1.5px` for connectors and data lines).
 - Round corners: `8` for small controls, `10–12` for nodes and cards, `16–24` for large containers.
 - Every `<text>` needs explicit vertical placement. Inside a box use `text-anchor="middle"` and `dominant-baseline="central"` at the box centre.
