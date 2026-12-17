@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="preview-title preview-desc">
+  <title id="preview-title">A widget rendered inline in a conversation</title>
+  <desc id="preview-desc">A rounded card with a title row, three action buttons, and a diagram of three connected nodes.</desc>
+  <rect x="32" y="28" width="576" height="244" rx="18" fill="none" stroke="#8fa3b8" stroke-width="1.5"/>
+  <rect x="54" y="49" width="24" height="24" rx="7" fill="#dbeafe" stroke="#3478f6" stroke-width="1.5"/>
+  <path d="M60 64l4.6-5.2 3.2 2.5 4.1-4.4" fill="none" stroke="#3478f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="88" y="56" width="152" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+  <g fill="none" stroke="#8fa3b8" stroke-width="1.5">
+    <rect x="481" y="48" width="28" height="27" rx="7"/>
+    <rect x="515" y="48" width="28" height="27" rx="7"/>
+    <rect x="549" y="48" width="28" height="27" rx="7"/>
+    <path d="M495 56v11M489.5 61.5h11"/>
+    <path d="M529 55v11M525.5 62.5l3.5 3.5 3.5-3.5"/>
+    <circle cx="557" cy="61.5" r="1.6" fill="#8fa3b8" stroke="none"/>
+    <circle cx="563" cy="61.5" r="1.6" fill="#8fa3b8" stroke="none"/>
+    <circle cx="569" cy="61.5" r="1.6" fill="#8fa3b8" stroke="none"/>
+  </g>
+  <line x1="54" y1="90" x2="586" y2="90" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 5"/>
+  <g>
+    <rect x="76" y="122" width="132" height="68" rx="12" fill="#dbeafe" stroke="#3478f6" stroke-width="2"/>
+    <rect x="98" y="142" width="88" height="9" rx="4.5" fill="#3478f6"/>
+    <rect x="98" y="162" width="58" height="7" rx="3.5" fill="#6b9cf7" opacity="0.75"/>
+    <rect x="254" y="122" width="132" height="68" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <rect x="276" y="142" width="88" height="9" rx="4.5" fill="#0d9488"/>
+    <rect x="276" y="162" width="58" height="7" rx="3.5" fill="#3eaea3" opacity="0.75"/>
+    <rect x="432" y="122" width="132" height="68" rx="12" fill="#ffedd5" stroke="#d95d3b" stroke-width="2"/>
+    <rect x="454" y="142" width="88" height="9" rx="4.5" fill="#d95d3b"/>
+    <rect x="454" y="162" width="58" height="7" rx="3.5" fill="#e58b70" opacity="0.75"/>
+  </g>
+  <g fill="none" stroke="#8fa3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M214 156h24M230 149l8 7-8 7"/>
+    <path d="M392 156h24M408 149l8 7-8 7"/>
+  </g>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1.5">
+    <circle cx="88" cy="222" r="5" fill="#3478f6" stroke="none"/>
+    <rect x="100" y="218" width="68" height="7" rx="3.5" fill="#cbd5e1" stroke="none"/>
+    <circle cx="208" cy="222" r="5" fill="#0d9488" stroke="none"/>
+    <rect x="220" y="218" width="68" height="7" rx="3.5" fill="#cbd5e1" stroke="none"/>
+  </g>
+</svg>

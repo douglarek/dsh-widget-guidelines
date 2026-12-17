@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "可视化指南",
+    "description": "在对话回复里渲染 SVG 或 HTML 可视化组件：静态 SVG 示意图、图表、界面示意和插画，以及可运行脚本的 HTML 沙箱组件。模型先通过 widget_guidelines 按需读取设计规范，再把组件放进标注为 widget（或 svg）的围栏代码块；插件会把该围栏替换为跟随主题的卡片，支持查看与复制代码、复制为图片、保存为图片、下载以及把图片添加到对话。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

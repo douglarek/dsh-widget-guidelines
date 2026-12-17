@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Widget guidelines",
+    "description": "Render SVG or HTML widgets inside conversation replies: static SVG diagrams, charts, mockups, and illustrations, plus sandboxed HTML widgets that can run scripts. The model loads on-demand design rules with widget_guidelines and puts the widget in a fenced widget (or svg) block; the app replaces that fence with a theme-aware card that supports viewing and copying code, copying as image, saving as image, downloading, and adding an image to the message draft.",
+    "detail": "docs/DETAIL.md"
+  }
+}

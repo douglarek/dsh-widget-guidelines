@@ -1,0 +1,4 @@
+# dsh-widget-guidelines bundle: insert its Host plugin row.
+- insert:
+    - id: widget-guidelines
+      name: dsh-widget-guidelines
