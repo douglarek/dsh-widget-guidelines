@@ -4,11 +4,17 @@ DeepSeek Harness（DSH）的 WorkBuddy 风格可视化组件插件：把 schema 
 
 ## 预览
 
-对话中按指南输出的 SVG 自行车原理图，由 Client 在回复原位渲染为卡片；卡片可切换到源码视图，并通过菜单复制、下载或隐藏代码：
+SVG 自行车原理图，由客户端在回复原位渲染为卡片；卡片可切换到源码视图，并通过菜单复制、下载或隐藏代码：
 
-| 对话内联渲染 | 源码视图与卡片操作菜单 |
+| 内联渲染 | 源码视图 |
 |---|---|
 | ![对话内联渲染的自行车原理图：车架标注与四步传动流程](docs/widget-bicycle.png) | ![自行车原理图的源码视图与卡片操作菜单](docs/widget-bicycle-code.png) |
+
+交互式 HTML 组件，拖动滑块可实时调整正弦波的振幅、频率与相位，画布曲线和公式同步更新：
+
+| 初始状态 | 拖动滑块 |
+|---|---|
+| ![交互式正弦波 HTML widget：默认参数下的卡片、画布曲线、滑块与操作栏](docs/widget-interactive.png) | ![同一交互式 HTML widget 调整振幅、频率与相位后的画布与公式](docs/widget-interactive-adjusted.png) |
 
 ## 功能
 

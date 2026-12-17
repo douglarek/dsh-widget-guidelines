@@ -1,0 +1,156 @@
+<div class="wave">
+  <style>
+    .wave { display: flex; flex-direction: column; gap: 14px; color: var(--foreground); font-family: var(--font-sans, system-ui, sans-serif); }
+    .wave-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .wave-title { font-size: 15px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .wave-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .wave-hint { font-size: 12px; color: var(--muted-foreground); }
+    .wave-reset { flex: none; padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--foreground); font: inherit; font-size: 12px; cursor: pointer; }
+    .wave-reset:hover { background: var(--muted); }
+    .wave-reset:focus-visible { outline: 2px solid var(--viz-series-1); outline-offset: 1px; }
+    .wave-plot { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 4px; }
+    .wave-plot canvas { display: block; width: 100%; height: 224px; }
+    .wave-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .wave-control { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted-foreground); }
+    .wave-control-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .wave-value { color: var(--foreground); font-variant-numeric: tabular-nums; }
+    .wave-control input[type="range"] { width: 100%; margin: 0; accent-color: var(--viz-series-1); }
+    @media (max-width: 480px) { .wave-controls { grid-template-columns: 1fr; } }
+  </style>
+  <div class="wave-head">
+    <div class="wave-title" id="formula">y = 1.0 · sin(1.0x + 0°)</div>
+  </div>
+  <div class="wave-plot">
+    <canvas id="plot" aria-label="正弦函数图像"></canvas>
+  </div>
+  <div class="wave-controls">
+    <label class="wave-control">
+      <span class="wave-control-head"><span>振幅 A</span><span class="wave-value" id="ampValue">1.0</span></span>
+      <input id="amp" type="range" min="0.2" max="1.5" step="0.1" value="1" aria-label="振幅">
+    </label>
+    <label class="wave-control">
+      <span class="wave-control-head"><span>频率 f</span><span class="wave-value" id="freqValue">1.0</span></span>
+      <input id="freq" type="range" min="0.5" max="2.5" step="0.1" value="1" aria-label="频率">
+    </label>
+    <label class="wave-control">
+      <span class="wave-control-head"><span>相位 φ</span><span class="wave-value" id="phaseValue">0°</span></span>
+      <input id="phase" type="range" min="0" max="360" step="15" value="0" aria-label="相位">
+    </label>
+  </div>
+  <div class="wave-foot">
+    <span class="wave-hint">拖动滑块调整振幅、频率与相位</span>
+    <button class="wave-reset" id="reset" type="button">重置</button>
+  </div>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById('plot');
+  const ctx = canvas.getContext('2d');
+  const ampInput = document.getElementById('amp');
+  const freqInput = document.getElementById('freq');
+  const phaseInput = document.getElementById('phase');
+  const formula = document.getElementById('formula');
+  const ampValue = document.getElementById('ampValue');
+  const freqValue = document.getElementById('freqValue');
+  const phaseValue = document.getElementById('phaseValue');
+
+  function token(name, fallback = '') {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return value.trim() || fallback;
+  }
+
+  function draw() {
+    const amp = Number(ampInput.value);
+    const freq = Number(freqInput.value);
+    const phaseDeg = Number(phaseInput.value);
+    const phase = phaseDeg * Math.PI / 180;
+
+    ampValue.textContent = amp.toFixed(1);
+    freqValue.textContent = freq.toFixed(1);
+    phaseValue.textContent = phaseDeg + '°';
+    formula.textContent = 'y = ' + amp.toFixed(1) + ' · sin(' + freq.toFixed(1) + 'x + ' + phaseDeg + '°)';
+
+    const width = Math.max(canvas.getBoundingClientRect().width, 280);
+    const height = 224;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const muted = token('--muted-foreground');
+    const border = token('--border');
+    const series = token('--viz-series-1');
+    const font = token('--font-sans', 'system-ui, sans-serif');
+
+    const padL = 38;
+    const padR = 16;
+    const padT = 18;
+    const padB = 28;
+    const plotW = width - padL - padR;
+    const plotH = height - padT - padB;
+    const yMax = 1.6;
+    const xToPx = x => padL + (x / (Math.PI * 2)) * plotW;
+    const yToPx = y => padT + ((yMax - y) / (yMax * 2)) * plotH;
+
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= 4; i++) {
+      const px = xToPx((Math.PI * 2) * i / 4);
+      ctx.moveTo(px, padT);
+      ctx.lineTo(px, padT + plotH);
+    }
+    for (const y of [-1, 0, 1]) {
+      const py = yToPx(y);
+      ctx.moveTo(padL, py);
+      ctx.lineTo(padL + plotW, py);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = muted;
+    ctx.font = '11px ' + font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const xLabels = ['0', 'π/2', 'π', '3π/2', '2π'];
+    xLabels.forEach((label, index) => {
+      ctx.fillText(label, xToPx((Math.PI * 2) * index / 4), padT + plotH + 8);
+    });
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('1', padL - 8, yToPx(1));
+    ctx.fillText('0', padL - 8, yToPx(0));
+    ctx.fillText('-1', padL - 8, yToPx(-1));
+
+    ctx.beginPath();
+    const steps = 240;
+    for (let i = 0; i <= steps; i++) {
+      const x = (Math.PI * 2) * i / steps;
+      const y = amp * Math.sin(freq * x + phase);
+      const px = xToPx(x);
+      const py = yToPx(y);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = series;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+  }
+
+  for (const input of [ampInput, freqInput, phaseInput]) input.addEventListener('input', draw);
+  document.getElementById('reset').addEventListener('click', () => {
+    ampInput.value = '1';
+    freqInput.value = '1';
+    phaseInput.value = '0';
+    draw();
+  });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(draw).observe(canvas.parentElement);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
+  }
+  draw();
+})();
+</script>
