@@ -31,4 +31,4 @@ SVG 自行车原理图，由客户端在回复原位渲染为卡片；卡片可�
 
 ## License
 
-[MIT](LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
