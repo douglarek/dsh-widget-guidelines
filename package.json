@@ -1,6 +1,6 @@
 {
   "name": "dsh-widget-guidelines",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "description": "WorkBuddy-style widget_guidelines with reply-inline SVG and sandboxed HTML widgets for DeepSeek Harness: on-demand design guidance, theme-aware cards, and code/image actions.",
@@ -28,7 +28,7 @@
     "test": "node --test test/"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "dsh": {
     "bundle": {
